@@ -1,24 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Search, SlidersHorizontal, ChevronDown, Grid3X3, BookOpen, FileText, FlaskConical, Shirt, Ruler, BadgeCheck, SearchX } from 'lucide-react';
+import { Layout } from '@/components/ecocampus/layout';
+import { MaterialCard } from '@/components/ecocampus/material-card';
+import { AcademicSelectors } from '@/components/ecocampus/academic-selectors';
+import { useFavorites } from '@/components/ecocampus/use-favorites';
+import { Button } from '@/components/ui/button';
+import { materialQuery, metadata } from '@/lib/ecocampus';
+import type { Affiliation } from '@/lib/universities';
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+export const Route=createFileRoute('/')({head:()=>metadata('Catálogo universitario','Libros, apuntes e instrumentos compartidos entre estudiantes de UPAO, UCV, UPN y UNT en Trujillo.'),loader:({context})=>context.queryClient.ensureQueryData(materialQuery),component:Catalog});
+export const categories=[{name:'Todos',icon:Grid3X3},{name:'Libros de Texto',icon:BookOpen},{name:'Guías o Apuntes',icon:FileText},{name:'Material Laboratorio',icon:FlaskConical},{name:'Indumentaria / Batas',icon:Shirt},{name:'Instrumentos',icon:Ruler}];
+function Catalog(){const {data}=useSuspenseQuery(materialQuery);const [search,setSearch]=useState('');const [category,setCategory]=useState('Todos');const [filters,setFilters]=useState(false);const [academic,setAcademic]=useState<Affiliation>({university:'',faculty:'',program:''});const {ids,toggle}=useFavorites();const filtered=data.filter(m=>(category==='Todos'||m.category===category)&&m.title.toLowerCase().includes(search.toLowerCase())&&(!academic.university||m.university===academic.university)&&(!academic.faculty||m.faculty===academic.faculty)&&(!academic.program||m.program===academic.program));
+ return <Layout title="Catálogo Principal"><div className="catalog-search-row"><div className="search-field"><Search/><input aria-label="Buscar materiales" placeholder="Buscar libros, batas, instrumental..." value={search} onChange={e=>setSearch(e.target.value)}/></div><Button variant="secondary" className="filter-button" onClick={()=>setFilters(!filters)}><SlidersHorizontal/>Filtros Avanzados<ChevronDown/></Button></div>{filters&&<section className="filter-panel"><div className="filter-head"><h3>Filtrado Académico Estricto</h3><Button variant="link" onClick={()=>setAcademic({university:'',faculty:'',program:''})}>Limpiar</Button></div><AcademicSelectors value={academic} onChange={setAcademic}/></section>}<div className="category-tabs">{categories.map(c=><Button variant="ghost" key={c.name} className={category===c.name?'selected':''} onClick={()=>setCategory(c.name)}><c.icon/>{c.name}</Button>)}</div><div className="catalog-heading"><h2>Materiales en Trujillo</h2><span>{filtered.length} disponibles</span></div>{filtered.length?<div className="materials-grid">{filtered.map(m=><MaterialCard key={m.id} material={m} saved={ids.includes(m.id)} onSave={toggle}/>)}</div>:<div className="empty-state"><SearchX/><h2>Sin materiales con estos filtros</h2><p>Prueba con otra facultad o carrera profesional.</p><Button variant="secondary" onClick={()=>{setAcademic({university:'',faculty:'',program:''});setCategory('Todos');setSearch('');}}>Restablecer filtros</Button></div>}<div className="campus-banner"><div className="banner-icon"><BadgeCheck/></div><div><h3>Entregas dentro del campus</h3><p>Puntos seguros en bibliotecas y pabellones de UPAO, UNT, UCV y UPN.</p></div></div></Layout>;
 }
