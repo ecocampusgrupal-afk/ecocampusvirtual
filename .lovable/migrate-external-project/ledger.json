@@ -2,9 +2,9 @@
   {
     "capability": "code",
     "source": "Nine static HTML screen exports and screenshots",
-    "outcome": "Recreate all nine screens in TanStack",
-    "status": "in_progress",
-    "next_action": "Implement screens"
+    "outcome": "All nine screens recreated with exact shared academic selectors",
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "schema",
@@ -44,9 +44,9 @@
   {
     "capability": "external providers",
     "source": "Nine static HTML screen exports and screenshots",
-    "outcome": "Use source image URLs as permitted",
-    "status": "in_progress",
-    "next_action": "Verify images render"
+    "outcome": "Source image hotlinks render in the catalog",
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "public endpoints",
@@ -93,8 +93,8 @@
   {
     "capability": "verification",
     "source": "Nine static HTML screen exports and screenshots",
-    "outcome": "Verify navigation and university selectors",
-    "status": "pending",
-    "next_action": "Run browser checks"
+    "outcome": "Desktop/mobile screens, seven academic tests, real sign-in, publication, message reload, and receipt-triggered completion verified; temporary records removed",
+    "status": "verified",
+    "next_action": ""
   }
 ]
