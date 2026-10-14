@@ -1,0 +1,2 @@
+CREATE OR REPLACE FUNCTION public.complete_reviewed_material() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN UPDATE public.materials SET status='completed' WHERE id=(SELECT material_id FROM public.conversations WHERE id=NEW.conversation_id AND buyer_id=NEW.user_id); RETURN NEW; END; $$;
+CREATE TRIGGER complete_reviewed_material AFTER INSERT ON public.reviews FOR EACH ROW EXECUTE FUNCTION public.complete_reviewed_material();

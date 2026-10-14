@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION public.handle_ecocampus_signup() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.profiles(id,full_name,university,faculty,program,cycle) VALUES (NEW.id,COALESCE(NEW.raw_user_meta_data->>'full_name',''),COALESCE(NEW.raw_user_meta_data->>'university',''),COALESCE(NEW.raw_user_meta_data->>'faculty',''),COALESCE(NEW.raw_user_meta_data->>'program',''),COALESCE(NULLIF(NEW.raw_user_meta_data->>'cycle','')::integer,1)); RETURN NEW; END; $$;
+CREATE TRIGGER on_ecocampus_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.handle_ecocampus_signup();
+CREATE POLICY material_media_read ON storage.objects FOR SELECT TO anon,authenticated USING (bucket_id = 'material-media');
+CREATE POLICY material_media_upload ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'material-media' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY material_media_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'material-media' AND (storage.foldername(name))[1] = auth.uid()::text);

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792002106575,
+      "tag": "0000_ecocampus_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792002472833,
+      "tag": "0001_ecocampus_profile_signup_and_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792002724319,
+      "tag": "0002_complete_material_after_review",
+      "breakpoints": true
+    }
+  ]
+}
