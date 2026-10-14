@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Leaf, LogIn, UserPlus, GraduationCap, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Layout } from '@/components/ecocampus/layout';
@@ -7,6 +7,7 @@ import { AcademicSelectors } from '@/components/ecocampus/academic-selectors';
 import { metadata, sourceImages } from '@/lib/ecocampus';
 import { validAffiliation, type Affiliation } from '@/lib/universities';
 import { supabase } from '@/integrations/supabase/client';
+import { useSession } from '@/components/ecocampus/session';
 import { toast } from 'sonner';
 
 export const Route=createFileRoute('/auth')({head:()=>metadata('Bienvenida e inicio de sesión','Únete a la comunidad universitaria sostenible de Trujillo.',sourceImages['1'][0]?.url),component:Auth});

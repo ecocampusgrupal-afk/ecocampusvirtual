@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as RestablecerRouteImport } from './routes/restablecer'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
@@ -20,6 +21,10 @@ import { Route as AuthenticatedCalificarIdRouteImport } from './routes/_authenti
 import { Route as AuthenticatedChatIdRouteImport } from './routes/_authenticated/chat.$id'
 import { Route as AuthenticatedMaterialIdRouteImport } from './routes/_authenticated/material.$id'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -31,55 +36,55 @@ const RestablecerRoute = RestablecerRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/_authenticated/',
+  id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedCanjesRoute = AuthenticatedCanjesRouteImport.update({
-  id: '/_authenticated/canjes',
+  id: '/canjes',
   path: '/canjes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedFavoritosRoute = AuthenticatedFavoritosRouteImport.update({
-  id: '/_authenticated/favoritos',
+  id: '/favoritos',
   path: '/favoritos',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
-  id: '/_authenticated/perfil',
+  id: '/perfil',
   path: '/perfil',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPublicarRoute = AuthenticatedPublicarRouteImport.update({
-  id: '/_authenticated/publicar',
+  id: '/publicar',
   path: '/publicar',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedCalificarIdRoute =
   AuthenticatedCalificarIdRouteImport.update({
-    id: '/_authenticated/calificar/$id',
+    id: '/calificar/$id',
     path: '/calificar/$id',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedChatIdRoute = AuthenticatedChatIdRouteImport.update({
-  id: '/_authenticated/chat/$id',
+  id: '/chat/$id',
   path: '/chat/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMaterialIdRoute = AuthenticatedMaterialIdRouteImport.update({
-  id: '/_authenticated/material/$id',
+  id: '/material/$id',
   path: '/material/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/restablecer': typeof RestablecerRoute
   '/canjes': typeof AuthenticatedCanjesRoute
   '/favoritos': typeof AuthenticatedFavoritosRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/publicar': typeof AuthenticatedPublicarRoute
-  '/': typeof AuthenticatedIndexRoute
   '/calificar/$id': typeof AuthenticatedCalificarIdRoute
   '/chat/$id': typeof AuthenticatedChatIdRoute
   '/material/$id': typeof AuthenticatedMaterialIdRoute
@@ -98,6 +103,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/restablecer': typeof RestablecerRoute
   '/_authenticated/canjes': typeof AuthenticatedCanjesRoute
@@ -112,13 +118,13 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/auth'
     | '/restablecer'
     | '/canjes'
     | '/favoritos'
     | '/perfil'
     | '/publicar'
-    | '/'
     | '/calificar/$id'
     | '/chat/$id'
     | '/material/$id'
@@ -136,6 +142,7 @@ export interface FileRouteTypes {
     | '/material/$id'
   id:
     | '__root__'
+    | '/_authenticated'
     | '/auth'
     | '/restablecer'
     | '/_authenticated/canjes'
@@ -149,20 +156,20 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   RestablecerRoute: typeof RestablecerRoute
-  AuthenticatedCanjesRoute: typeof AuthenticatedCanjesRoute
-  AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
-  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
-  AuthenticatedPublicarRoute: typeof AuthenticatedPublicarRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-  AuthenticatedCalificarIdRoute: typeof AuthenticatedCalificarIdRoute
-  AuthenticatedChatIdRoute: typeof AuthenticatedChatIdRoute
-  AuthenticatedMaterialIdRoute: typeof AuthenticatedMaterialIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -182,63 +189,72 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/canjes': {
       id: '/_authenticated/canjes'
       path: '/canjes'
       fullPath: '/canjes'
       preLoaderRoute: typeof AuthenticatedCanjesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/favoritos': {
       id: '/_authenticated/favoritos'
       path: '/favoritos'
       fullPath: '/favoritos'
       preLoaderRoute: typeof AuthenticatedFavoritosRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/perfil': {
       id: '/_authenticated/perfil'
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof AuthenticatedPerfilRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/publicar': {
       id: '/_authenticated/publicar'
       path: '/publicar'
       fullPath: '/publicar'
       preLoaderRoute: typeof AuthenticatedPublicarRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/calificar/$id': {
       id: '/_authenticated/calificar/$id'
       path: '/calificar/$id'
       fullPath: '/calificar/$id'
       preLoaderRoute: typeof AuthenticatedCalificarIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/chat/$id': {
       id: '/_authenticated/chat/$id'
       path: '/chat/$id'
       fullPath: '/chat/$id'
       preLoaderRoute: typeof AuthenticatedChatIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/material/$id': {
       id: '/_authenticated/material/$id'
       path: '/material/$id'
       fullPath: '/material/$id'
       preLoaderRoute: typeof AuthenticatedMaterialIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  AuthRoute: AuthRoute,
-  RestablecerRoute: RestablecerRoute,
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCanjesRoute: typeof AuthenticatedCanjesRoute
+  AuthenticatedFavoritosRoute: typeof AuthenticatedFavoritosRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+  AuthenticatedPublicarRoute: typeof AuthenticatedPublicarRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedCalificarIdRoute: typeof AuthenticatedCalificarIdRoute
+  AuthenticatedChatIdRoute: typeof AuthenticatedChatIdRoute
+  AuthenticatedMaterialIdRoute: typeof AuthenticatedMaterialIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCanjesRoute: AuthenticatedCanjesRoute,
   AuthenticatedFavoritosRoute: AuthenticatedFavoritosRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
@@ -247,6 +263,15 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedCalificarIdRoute: AuthenticatedCalificarIdRoute,
   AuthenticatedChatIdRoute: AuthenticatedChatIdRoute,
   AuthenticatedMaterialIdRoute: AuthenticatedMaterialIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  RestablecerRoute: RestablecerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
