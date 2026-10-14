@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep each EcoCampus screen in its own TanStack route and reusable visual elements in components/ecocampus; this preserves direct links and shared navigation.
+- All app screens live under the `_authenticated` pathless layout gate; only `/auth` and `/restablecer` are public, so the sign-in screen is always the first one shown.
 - All academic selectors must use the shared universities module and reset dependent selections through changeAffiliation; this keeps the hierarchy consistent across screens.
 - Cloud-backed user actions use the generated browser client under row-level security; public catalog reads use a server publishable client for safe SSR.
 - Clearly distinguish source-design sample materials and conversations from real Cloud records; sample owners cannot receive actual requests or payments.
