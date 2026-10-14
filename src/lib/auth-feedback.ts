@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const passwordSchema = z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.');
+export const passwordSchema = z.string().min(7, 'Contraseña (mínimo 7 dígitos).');
 
 export function authErrorMessage(error: unknown): string {
   const details = error && typeof error === 'object' ? error as { code?: string; message?: string } : {};
@@ -8,7 +8,7 @@ export function authErrorMessage(error: unknown): string {
   const message = details.message?.toLowerCase() ?? '';
   if (code === 'weak_password' || message.includes('password')) {
     if (code === 'invalid_credentials' || message.includes('invalid login')) return 'El correo o la contraseña son incorrectos.';
-    if (message.includes('known to be weak') || message.includes('easy to guess') || message.includes('pwned')) return 'No se pudo aceptar esta contraseña. Revisa las reglas de contraseña de la aplicación.';
+    if (message.includes('known to be weak') || message.includes('easy to guess') || message.includes('pwned')) return 'No se pudo guardar la contraseña en este momento.';
     if (message.includes('different') || code === 'same_password') return 'La nueva contraseña debe ser diferente de la actual.';
     return 'No se pudo guardar la contraseña. Inténtalo nuevamente.';
   }
