@@ -22,27 +22,6 @@
       "when": 1792002724319,
       "tag": "0002_complete_material_after_review",
       "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1794984864036,
-      "tag": "0003_student_reservation_and_email_rules",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1794985006402,
-      "tag": "0004_secure_seller_contacts_and_reservation_expiry",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1794985190171,
-      "tag": "0005_renew_expired_student_reservation",
-      "breakpoints": true
     }
   ]
 }
