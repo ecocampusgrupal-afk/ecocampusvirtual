@@ -72,6 +72,32 @@ export type Database = {
           },
         ]
       }
+      material_contacts: {
+        Row: {
+          material_id: string
+          seller_email: string
+          seller_id: string
+        }
+        Insert: {
+          material_id: string
+          seller_email: string
+          seller_id: string
+        }
+        Update: {
+          material_id?: string
+          seller_email?: string
+          seller_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_contacts_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: true
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       materials: {
         Row: {
           category: string
@@ -89,7 +115,10 @@ export type Database = {
           price: number
           program: string
           rating: number
+          reserved_conversation_id: string | null
+          reserved_until: string | null
           seller: string
+          seller_email: string | null
           status: string
           title: string
           university: string
@@ -111,7 +140,10 @@ export type Database = {
           price?: number
           program: string
           rating?: number
+          reserved_conversation_id?: string | null
+          reserved_until?: string | null
           seller?: string
+          seller_email?: string | null
           status?: string
           title: string
           university: string
@@ -133,13 +165,24 @@ export type Database = {
           price?: number
           program?: string
           rating?: number
+          reserved_conversation_id?: string | null
+          reserved_until?: string | null
           seller?: string
+          seller_email?: string | null
           status?: string
           title?: string
           university?: string
           video?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "materials_reserved_conversation_id_fkey"
+            columns: ["reserved_conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       messages: {
         Row: {
@@ -243,7 +286,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      renew_ecocampus_material_reservation: {
+        Args: { _conversation_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
