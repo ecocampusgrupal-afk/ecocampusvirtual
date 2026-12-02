@@ -4,7 +4,6 @@ import type { Database } from '@/integrations/supabase/types';
 import assets from './source-assets.json';
 
 export type Material = Database['public']['Tables']['materials']['Row'];
-export const isMaterialOwner = (ownerId: string | null, userId: string | undefined) => Boolean(ownerId && userId && ownerId === userId);
 export const sourceImages = assets;
 const titles = ['Cálculo Multivariable - James Stewart 8va Ed.', 'Kit de Disección Quirúrgica + Estuche', 'Bata Blanca Laboratorio Reglamentaria Talla M', 'Regla T y Escalímetro Profesional Faber', 'Código Civil Peruano Comentado Jurista', 'Compendio Física Universitaria Resúmenes'];
 const universities = ['UPAO', 'UNT', 'UCV', 'UPN', 'UPAO', 'UNT'];
