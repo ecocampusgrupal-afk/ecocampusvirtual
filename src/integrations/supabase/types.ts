@@ -14,6 +14,79 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          key: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          value: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      commissions: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          code: string
+          created_at: string
+          id: string
+          material_id: string | null
+          material_title: string | null
+          operation_ref: string | null
+          paid_at: string | null
+          reported_at: string | null
+          sale_price: number | null
+          seller_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          code: string
+          created_at?: string
+          id?: string
+          material_id?: string | null
+          material_title?: string | null
+          operation_ref?: string | null
+          paid_at?: string | null
+          reported_at?: string | null
+          sale_price?: number | null
+          seller_id: string
+          status?: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          code?: string
+          created_at?: string
+          id?: string
+          material_id?: string | null
+          material_title?: string | null
+          operation_ref?: string | null
+          paid_at?: string | null
+          reported_at?: string | null
+          sale_price?: number | null
+          seller_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           buyer_id: string
@@ -293,11 +366,54 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      aprobar_comision: { Args: { p_codigo: string }; Returns: string }
+      make_comision: {
+        Args: { p_estado: string; p_id: string }
+        Returns: undefined
+      }
       make_enviar: { Args: { payload: Json }; Returns: undefined }
+      mi_comision: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          codigo: string
+          estado: string
+          material: string
+          monto: number
+          nota_admin: string
+          yape_numero: string
+          yape_titular: string
+        }[]
+      }
+      mis_chats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          conversation_id: string
+          created_at: string
+          last_message: string
+          last_message_at: string
+          material_id: string
+          material_title: string
+          my_role: string
+          other_name: string
+          other_program: string
+          other_university: string
+          reserved_until: string
+          seller_replied: boolean
+        }[]
+      }
+      rechazar_comision: {
+        Args: { p_codigo: string; p_nota: string }
+        Returns: string
+      }
       renew_ecocampus_material_reservation: {
         Args: { _conversation_id: string }
         Returns: boolean
       }
+      reportar_pago_comision: {
+        Args: { p_codigo: string; p_operacion: string }
+        Returns: undefined
+      }
+      tiene_comision_pendiente: { Args: { p_user: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
