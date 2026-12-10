@@ -18,6 +18,7 @@ import { Route as PublicarRouteImport } from './routes/publicar'
 import { Route as RestablecerRouteImport } from './routes/restablecer'
 import { Route as CalificarIdRouteImport } from './routes/calificar.$id'
 import { Route as ChatIdRouteImport } from './routes/chat.$id'
+import { Route as MaterialIdRouteImport } from './routes/material.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const ChatIdRoute = ChatIdRouteImport.update({
   path: '/chat/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaterialIdRoute = MaterialIdRouteImport.update({
+  id: '/material/$id',
+  path: '/material/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/restablecer': typeof RestablecerRoute
   '/calificar/$id': typeof CalificarIdRoute
   '/chat/$id': typeof ChatIdRoute
+  '/material/$id': typeof MaterialIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/restablecer': typeof RestablecerRoute
   '/calificar/$id': typeof CalificarIdRoute
   '/chat/$id': typeof ChatIdRoute
+  '/material/$id': typeof MaterialIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/restablecer': typeof RestablecerRoute
   '/calificar/$id': typeof CalificarIdRoute
   '/chat/$id': typeof ChatIdRoute
+  '/material/$id': typeof MaterialIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/calificar/$id'
     | '/chat/$id'
+    | '/material/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/calificar/$id'
     | '/chat/$id'
+    | '/material/$id'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/calificar/$id'
     | '/chat/$id'
+    | '/material/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   RestablecerRoute: typeof RestablecerRoute
   CalificarIdRoute: typeof CalificarIdRoute
   ChatIdRoute: typeof ChatIdRoute
+  MaterialIdRoute: typeof MaterialIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/material/$id': {
+      id: '/material/$id'
+      path: '/material/$id'
+      fullPath: '/material/$id'
+      preLoaderRoute: typeof MaterialIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   RestablecerRoute: RestablecerRoute,
   CalificarIdRoute: CalificarIdRoute,
   ChatIdRoute: ChatIdRoute,
+  MaterialIdRoute: MaterialIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

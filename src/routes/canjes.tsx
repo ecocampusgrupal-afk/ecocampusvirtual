@@ -30,9 +30,10 @@ const historyTabs = ['Todos', 'En coordinación', 'Publicaciones activas', 'Conc
 type HistoryTab = (typeof historyTabs)[number];
 
 export const Route = createFileRoute('/canjes')({
-  validateSearch: (search: Record<string, unknown>) => ({
-    tab: historyTabs.find((tab) => tab === search.tab) ?? 'Todos',
-  }),
+  validateSearch: (search: Record<string, unknown>): { tab?: HistoryTab } => {
+    const tab = historyTabs.find((candidate) => candidate === search['tab']);
+    return tab ? { tab } : {};
+  },
   head: () => metadata('Historial de intercambios', 'Coordina tus canjes y administra tus publicaciones académicas.'),
   component: History,
 });
@@ -40,7 +41,7 @@ export const Route = createFileRoute('/canjes')({
 function History() {
   const { user } = useSession();
   const { tab: initialTab } = Route.useSearch();
-  const [tab, setTab] = useState<HistoryTab>(initialTab);
+  const [tab, setTab] = useState<HistoryTab>(initialTab ?? 'Todos');
   const [openRequests, setOpenRequests] = useState<Record<string, boolean>>({});
   const queryClient = useQueryClient();
   const chatsQuery = useMisChats();

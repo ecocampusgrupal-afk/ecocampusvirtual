@@ -20,7 +20,7 @@ const makeChat = (overrides: Partial<MisChat> = {}): MisChat => ({
   last_message: 'Hola',
   last_message_at: '2026-12-08T10:05:00.000Z',
   seller_replied: true,
-  reserved_until: null,
+  reserved_until: '',
   ...overrides,
 });
 

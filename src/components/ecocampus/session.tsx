@@ -42,7 +42,9 @@ export function formatClockTime(timestamp: string) {
 }
 
 export function reservedUntilText(reservedUntil: string | null, now = Date.now()) {
-  if (!reservedUntil || Date.parse(reservedUntil) <= now) return null;
+  if (!reservedUntil) return null;
+  const timestamp = Date.parse(reservedUntil);
+  if (Number.isNaN(timestamp) || timestamp <= now) return null;
   return `Apartado hasta ${formatClockTime(reservedUntil)}`;
 }
 
