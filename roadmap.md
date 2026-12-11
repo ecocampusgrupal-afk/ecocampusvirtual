@@ -4,3 +4,4 @@
 - [x] Connect accounts, listings, saved materials, messages, and ratings to Cloud.
 - [x] Verify screens, selectors, and a persisted write.
 - [x] Use user-scoped conversations for chat, seller requests, reservation times, and unread-request notices.
+- [ ] Add commission notices and payment reporting with the existing RPCs; preserve database objects.

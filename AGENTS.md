@@ -15,3 +15,4 @@
 - Clearly distinguish source-design sample materials and conversations from real Cloud records; sample owners cannot receive actual requests or payments.
 - Use private Cloud media storage with signed URLs because workspace policy disallows public buckets.
 - Password creation and recovery share the schema and auth-error translator in src/lib/auth-feedback.ts to keep validation consistent and prevent raw service errors reaching users.
+- Keep commission status in the shared session query and use the existing commission RPCs; do not change database objects for the commission flow.
