@@ -93,6 +93,7 @@ export type Database = {
           created_at: string
           id: string
           material_id: string
+          seller_confirmed_at: string | null
           seller_id: string
         }
         ComputedFields: never
@@ -101,6 +102,7 @@ export type Database = {
           created_at?: string
           id?: string
           material_id: string
+          seller_confirmed_at?: string | null
           seller_id: string
         }
         Update: {
@@ -108,6 +110,7 @@ export type Database = {
           created_at?: string
           id?: string
           material_id?: string
+          seller_confirmed_at?: string | null
           seller_id?: string
         }
         Relationships: [
@@ -367,11 +370,16 @@ export type Database = {
     }
     Functions: {
       aprobar_comision: { Args: { p_codigo: string }; Returns: string }
+      es_participante_material: {
+        Args: { p_material: string }
+        Returns: boolean
+      }
       make_comision: {
         Args: { p_estado: string; p_id: string }
         Returns: undefined
       }
       make_enviar: { Args: { payload: Json }; Returns: undefined }
+      material_media_visible: { Args: { p_name: string }; Returns: boolean }
       mi_comision: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -414,6 +422,10 @@ export type Database = {
         Returns: undefined
       }
       tiene_comision_pendiente: { Args: { p_user: string }; Returns: boolean }
+      vendedor_confirmar_entrega: {
+        Args: { p_conversation_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
